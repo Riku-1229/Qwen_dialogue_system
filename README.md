@@ -23,7 +23,20 @@
 | **音声認識 (ASR)** | Whisper (`faster-whisper` / CTranslate2) | **GPU (CUDA)** |
 | **応答文生成 (LLM)** | **Qwen3-8B**（4-bit量子化対応） | **GPU (CUDA)** |
 | **意味類似度判定** | **Sentence-BERT** (`sonoisa/sentence-bert-base-ja-mean-tokens-v2`) | Mean Pooling + コサイン類似度（閾値 `0.9`） |
-| **音声合成 (TTS)** | **VOICEVOX Engine** | ローカルAPI (`http://127.0.0.1:50021`) |
+| **音声合成 (TTS)** | **VOICEVOX Engine** | ローカルHTTP API (`http://127.0.0.1:50021`) |
+
+---
+
+## 音声合成（VOICEVOX Engine）について
+
+本システムでは、テキスト読み上げ（TTS）エンジンとしてオープンソースの **VOICEVOX Engine** を使用しています。
+
+- **公式リポジトリ:** https://github.com/VOICEVOX/voicevox_engine
+- **連携方式:** ローカルで起動した VOICEVOX Engine の HTTP API（デフォルト: `http://127.0.0.1:50021`）に対し、音声合成クエリ生成およびストリーミング合成リクエストを送信してリアルタイム再生を行います。
+- **話者設定:** `main.py` 内の `VoiceboxTTS(speaker_id=1, ...)` で使用するキャラクター・スタイル（話者ID）を変更できます。
+
+> **利用上の注意（クレジット表記）:**  
+> VOICEVOX Engine および各音声ライブラリを使用して生成した音声を公開・配布する場合は、使用するキャラクターごとの利用規約に従い、適切なクレジット表記（例：「VOICEVOX:ずんだもん」など）を行ってください。
 
 ---
 
